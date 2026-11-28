@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 
 export const metadata: Metadata = {
   title: 'Scheduled maintenance | Admin Portal',
@@ -10,20 +9,17 @@ export const metadata: Metadata = {
 
 /**
  * Maintenance surface for Phase 1 admin.
- * Uses next/image (Phase 1 admin is not a static-export app) and the same Avenir
- * inline typography pattern as Phase 1 admin auth screens.
+ * Uses plain `<img>` (not next/image) so Amplify maintenance rewrites that catch
+ * `/_next/image` cannot break the logo. Same Avenir pattern as Phase 1 admin auth.
  */
 export default function SorryForTheInconveniencePage() {
   return (
     <main className="min-h-screen w-full flex flex-col items-center justify-center px-5 sm:px-6 py-10 sm:py-12 bg-booking-bg">
       <div className="w-full max-w-lg text-center">
-        <Image
+        <img
           src="/blue-teal.webp"
           alt="Booking Hub Logo"
-          width={240}
-          height={64}
           className="h-12 sm:h-14 w-auto mx-auto mb-10 object-contain max-w-full"
-          priority
         />
         <h1
           className="text-2xl sm:text-3xl font-bold text-booking-dark mb-8 leading-tight"
